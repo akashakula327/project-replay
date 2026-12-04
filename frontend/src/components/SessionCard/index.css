@@ -1,0 +1,128 @@
+.session-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  color: #f8fafc;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.session-icon {
+  display: flex;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #312e81;
+  color: #a5b4fc;
+}
+
+.session-heading {
+  flex: 1;
+}
+
+.session-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.session-heading p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.session-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.session-completed {
+  background-color: #14532d;
+  color: #86efac;
+}
+
+.session-active {
+  background-color: #312e81;
+  color: #c7d2fe;
+}
+
+.session-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.session-end-time {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.session-section {
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.session-section h4 {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.session-completed-heading {
+  color: #86efac;
+}
+
+.session-blockers-heading {
+  color: #fbbf24;
+}
+
+.session-next-heading {
+  color: #a5b4fc;
+}
+
+.session-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.session-item svg {
+  flex-shrink: 0;
+}
+
+.session-empty {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.session-notes {
+  background-color: #0f172a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.session-notes h4 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.session-notes p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

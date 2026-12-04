@@ -1,0 +1,49 @@
+.error-message-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #450a0a;
+  border: 1px solid #991b1b;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.error-message-icon {
+  color: #f87171;
+  flex-shrink: 0;
+}
+
+.error-message-content {
+  flex: 1;
+}
+
+.error-message-title {
+  color: #fca5a5;
+  font-size: 16px;
+  margin: 0;
+}
+
+.error-message-text {
+  color: #fecaca;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.error-retry-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid #b91c1c;
+  color: #fca5a5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.error-retry-button:hover {
+  background-color: #7f1d1d;
+}

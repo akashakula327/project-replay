@@ -1,0 +1,116 @@
+.project-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  color: #f8fafc;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.project-card:hover {
+  border-color: #6366f1;
+  transform: translateY(-3px);
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-icon {
+  background-color: #312e81;
+  color: #a5b4fc;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.project-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.project-owner {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.project-github-link {
+  color: #94a3b8;
+}
+
+.project-github-link:hover {
+  color: #ffffff;
+}
+
+.project-description {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  min-height: 44px;
+  margin: 20px 0;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.project-card-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+.view-project-button,
+.resume-project-button {
+  flex: 1;
+  padding: 11px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.view-project-button {
+  border: 1px solid #475569;
+  color: #f8fafc;
+}
+
+.resume-project-button {
+  background-color: #6366f1;
+  color: #ffffff;
+}
+
+.view-project-button:hover {
+  background-color: #334155;
+}
+
+.resume-project-button:hover {
+  background-color: #4f46e5;
+}

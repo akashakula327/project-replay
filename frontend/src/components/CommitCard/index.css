@@ -1,0 +1,75 @@
+.commit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.commit-icon {
+  background-color: #312e81;
+  color: #a5b4fc;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+}
+
+.commit-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.commit-message {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.commit-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.commit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.commit-sha {
+  background-color: #0f172a;
+  color: #a5b4fc;
+  font-family: monospace;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.commit-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #818cf8;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.commit-link:hover {
+  color: #c7d2fe;
+}
