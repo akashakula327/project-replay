@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import DashboardLayout from "./layouts/DashboardLayout";
+import ProjectDetails from "./pages/ProjectDetails";
 
 import "./App.css";
 
@@ -20,6 +21,11 @@ const App = () => {
           <Route
             path="/projects"
             element={<Projects />}
+          />
+
+          <Route 
+          path="/projects/:id"
+          element={<ProjectDetails/>}
           />
         </Route>
       </Routes>

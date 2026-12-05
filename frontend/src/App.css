@@ -113,3 +113,12 @@ form {
     padding: 16px;
   }
 }
+.success-message {
+  background-color: #14532d;
+  color: #86efac;
+  border: 1px solid #166534;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 20px 0;
+}
