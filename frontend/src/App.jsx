@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProjectDetails from "./pages/ProjectDetails";
+import ResumeWork from "./pages/ResumeWork";
 
 import "./App.css";
 
@@ -23,9 +24,14 @@ const App = () => {
             element={<Projects />}
           />
 
-          <Route 
+          <Route
           path="/projects/:id"
           element={<ProjectDetails/>}
+          />
+
+          <Route
+          path="/projects/:id/resume"
+          element={<ResumeWork/>}
           />
         </Route>
       </Routes>
