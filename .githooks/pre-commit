@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+npm --prefix backend test
+npm --prefix frontend test
+npm --prefix frontend run lint -- --deny-warnings
+npm --prefix frontend run build

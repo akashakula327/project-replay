@@ -2,7 +2,13 @@ import Session from "../models/Session.js";
 import Project from "../models/Project.js";
 
 export const startSession = async (req, res) => {
-  const projectId = req.params.id;
+  const projectId = req.params.id || req.body.projectId;
+
+  if (!projectId) {
+    return res.status(400).json({
+      message: "Project ID is required"
+    });
+  }
 
   const project = await Project.findById(projectId);
 
@@ -26,7 +32,8 @@ export const startSession = async (req, res) => {
 
   try {
     const session = await Session.create({
-      projectId
+      projectId,
+      title: req.body.title || "Work session"
     });
 
     res.status(201).json(session);
@@ -42,13 +49,14 @@ export const startSession = async (req, res) => {
 };
 
 export const endSession = async (req, res) => {
-  const { id, sessionId } = req.params;
+  const sessionId = req.params.sessionId || req.params.id;
 
   const {
     completed = [],
     blockers = [],
     nextSteps = [],
-    notes = ""
+    notes = "",
+    title = ""
   } = req.body;
 
   const validList = (items) =>
@@ -73,7 +81,6 @@ export const endSession = async (req, res) => {
   const session = await Session.findOneAndUpdate(
     {
       _id: sessionId,
-      projectId: id,
       status: "active"
     },
 
@@ -83,6 +90,7 @@ export const endSession = async (req, res) => {
         blockers,
         nextSteps,
         notes,
+        title: title || undefined,
         status: "completed",
         endedAt: new Date()
       }
@@ -104,9 +112,14 @@ export const endSession = async (req, res) => {
 };
 
 export const getSessions = async (req, res) => {
-  const sessions = await Session.find({
-    projectId: req.params.id
-  })
+  const projectId = req.params.id;
+  const query = {};
+
+  if (projectId && projectId !== 'undefined') {
+    query.projectId = projectId;
+  }
+
+  const sessions = await Session.find(query)
     .sort({ startedAt: -1 })
     .limit(50);
 

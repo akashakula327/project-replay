@@ -34,6 +34,19 @@ import {
 
 const router = express.Router();
 
+// Global routes (must come before param routes)
+router.get("/tasks", getTasks);
+router.post("/tasks", createTask);
+router.patch("/tasks/:taskId", updateTask);
+router.delete("/tasks/:taskId", deleteTask);
+
+router.get("/sessions", getSessions);
+router.post("/sessions/start", startSession);
+router.patch("/sessions/:sessionId/end", endSession);
+
+router.get("/activity", getActivity);
+
+// Project routes
 router.get("/", getProjects);
 router.post("/", createProject);
 router.get("/:id", getProjectById);

@@ -2,7 +2,13 @@ import Task from "../models/Task.js";
 import Project from "../models/Project.js";
 
 export const createTask = async (req, res) => {
-  const projectId = req.params.id;
+  const projectId = req.params.id || req.body.projectId;
+
+  if (!projectId) {
+    return res.status(400).json({
+      message: "Project ID is required"
+    });
+  }
 
   const project = await Project.findById(projectId);
 
@@ -31,15 +37,20 @@ export const createTask = async (req, res) => {
 };
 
 export const getTasks = async (req, res) => {
-  const tasks = await Task.find({
-    projectId: req.params.id
-  }).sort({ createdAt: -1 });
+  const projectId = req.params.id;
+  const query = {};
+
+  if (projectId && projectId !== 'undefined') {
+    query.projectId = projectId;
+  }
+
+  const tasks = await Task.find(query).sort({ createdAt: -1 });
 
   res.json(tasks);
 };
 
 export const updateTask = async (req, res) => {
-  const { id, taskId } = req.params;
+  const taskId = req.params.taskId || req.params.id;
 
   const allowedFields = [
     "title",
@@ -57,10 +68,7 @@ export const updateTask = async (req, res) => {
     }
   });
 
-  const task = await Task.findOne({
-    _id: taskId,
-    projectId: id
-  });
+  const task = await Task.findById(taskId);
 
   if (!task) {
     return res.status(404).json({
@@ -85,10 +93,9 @@ export const updateTask = async (req, res) => {
 };
 
 export const deleteTask = async (req, res) => {
-  const task = await Task.findOneAndDelete({
-    _id: req.params.taskId,
-    projectId: req.params.id
-  });
+  const taskId = req.params.taskId || req.params.id;
+
+  const task = await Task.findByIdAndDelete(taskId);
 
   if (!task) {
     return res.status(404).json({

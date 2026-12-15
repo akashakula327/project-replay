@@ -23,7 +23,7 @@ const ActivityTimeline = ({ activities }) => {
 
         return (
           <article
-            className="card"
+            className="panel"
             key={activity._id}
             style={{ marginBottom: "12px" }}
           >

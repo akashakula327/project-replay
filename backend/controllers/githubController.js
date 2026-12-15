@@ -23,17 +23,20 @@ export const syncActivity = async (req, res) => {
 };
 
 export const getActivity = async (req, res) => {
-  const project = await Project.findById(req.params.id);
+  const projectId = req.params.id;
+  const query = {};
 
-  if (!project) {
-    return res.status(404).json({
-      message: "Project not found"
-    });
+  if (projectId && projectId !== 'undefined') {
+    const project = await Project.findById(projectId);
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found"
+      });
+    }
+    query.projectId = project._id;
   }
 
-  const activities = await Activity.find({
-    projectId: project._id
-  })
+  const activities = await Activity.find(query)
     .sort({ occurredAt: -1 })
     .limit(100);
 

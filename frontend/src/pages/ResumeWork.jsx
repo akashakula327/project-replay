@@ -67,14 +67,14 @@ const ResumeWork = () => {
           : "Not synchronized yet"}
       </p>
 
-      <div className="card">
+      <div className="panel">
         <h2>Recommended Next Action</h2>
 
         <p>{replay.suggestedNextAction}</p>
       </div>
 
-      <div className="card-grid">
-        <section className="card">
+      <div className="grid three">
+        <section className="panel">
           <h2>Previously Completed</h2>
 
           {replay.completedWork.length === 0 && (
@@ -86,7 +86,7 @@ const ResumeWork = () => {
           ))}
         </section>
 
-        <section className="card">
+        <section className="panel">
           <h2>Pending Tasks</h2>
 
           {replay.pendingTasks.length === 0 && (
@@ -98,7 +98,7 @@ const ResumeWork = () => {
           ))}
         </section>
 
-        <section className="card">
+        <section className="panel">
           <h2>Previously Recorded Blockers</h2>
 
           {replay.blockers.length === 0 && (

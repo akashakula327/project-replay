@@ -27,6 +27,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/projects", projectRoutes);
+app.use("/api", projectRoutes);
 app.use(errorMiddleware);
 
 export default app;
